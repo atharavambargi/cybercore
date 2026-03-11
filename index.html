@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_CORE v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #020205;
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(15, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border 0.3s ease;
+        }
+        .glass-panel:hover {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .neo-button-purple {
+            background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+        .neo-button-green {
+            background: linear-gradient(135deg, #10b981 0%, #064e3b 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        .status-glow {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 10px currentColor;
+        }
+    </style>
+</head>
+<body class="py-12">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+        <div class="glass-panel px-8 py-3 rounded-full flex gap-8 items-center border-white/10">
+            <a href="#stego" class="text-xs font-bold tracking-[0.2em] uppercase hover:text-purple-400 transition">Steganography</a>
+            <div class="h-4 w-[1px] bg-white/10"></div>
+            <a href="#digisign" class="text-xs font-bold tracking-[0.2em] uppercase hover:text-emerald-400 transition">Digital Sign</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 space-y-32">
+        
+        <header class="text-center pt-10">
+            <h1 class="text-6xl font-light tracking-tighter mb-4">
+                CYBER<span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-emerald-400">CORE</span>
+            </h1>
+            <p class="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
+                Advanced Security Simulation Environment. Built for Syllabus Units III & IV.
+            </p>
+        </header>
+
+        <section id="stego" class="space-y-12">
+            <div class="flex items-end gap-4">
+                <h2 class="text-4xl font-bold">01. StegoCrypt</h2>
+                <div class="h-[1px] flex-grow bg-gradient-to-r from-purple-500/50 to-transparent mb-3"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="glass-panel p-8 rounded-3xl space-y-6">
+                    <div class="flex justify-between items-start">
+                        <span class="text-purple-400 text-xs font-bold tracking-widest uppercase">Visual Encoding</span>
+                        <div class="text-[10px] px-2 py-1 rounded border border-purple-500/30 text-purple-300">LSB_ALGO_V1</div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border-2 border-dashed border-white/5 rounded-2xl p-8 text-center hover:border-purple-500/40 transition group cursor-pointer">
+                            <input type="file" id="stegoInput" class="hidden" onchange="updateFileName(this)">
+                            <label for="stegoInput" class="cursor-pointer">
+                                <p id="fileName" class="text-sm text-slate-400 group-hover:text-white transition">Click to upload carrier image</p>
+                            </label>
+                        </div>
+                        
+                        <textarea id="stegoMsg" placeholder="Type your secret message here..." class="w-full bg-white/5 border-none rounded-2xl p-4 text-sm focus:ring-2 ring-purple-500 outline-none h-32 transition"></textarea>
+                        
+                        <div class="flex gap-3">
+                            <button onclick="encodeImage()" class="neo-button-purple flex-1 py-4 rounded-xl font-bold text-sm hover:scale-[1.02] transition">ENCODE & DOWNLOAD</button>
+                            <button onclick="decodeImage()" class="bg-white/5 hover:bg-white/10 px-6 rounded-xl text-sm transition font-bold">DECODE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl space-y-6">
+                    <span class="text-purple-400 text-xs font-bold tracking-widest uppercase">Invisible Messaging</span>
+                    <div class="space-y-3">
+                        <input type="text" id="coverText" placeholder="Cover Text (Visible)" class="w-full bg-white/5 rounded-xl p-4 text-sm outline-none border border-transparent focus:border-purple-500/50">
+                        <input type="text" id="secretText" placeholder="Secret Text (Hidden)" class="w-full bg-white/5 rounded-xl p-4 text-sm outline-none border border-transparent focus:border-purple-500/50">
+                        <button onclick="hideText()" class="w-full py-4 rounded-xl border border-purple-500/30 text-purple-400 text-xs font-bold tracking-widest hover:bg-purple-500/10 transition">GENERATE GHOST TEXT</button>
+                        <div id="textResult" class="p-4 bg-black/40 rounded-xl text-[10px] break-all text-slate-500 font-mono">Results will appear here...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="digisign" class="space-y-12 pb-20">
+            <div class="flex items-end gap-4">
+                <h2 class="text-4xl font-bold">02. DigiSign</h2>
+                <div class="h-[1px] flex-grow bg-gradient-to-r from-emerald-500/50 to-transparent mb-3"></div>
+            </div>
+
+            <div class="glass-panel rounded-[2rem] overflow-hidden">
+                <div class="grid lg:grid-cols-2">
+                    <div class="p-10 border-b lg:border-b-0 lg:border-r border-white/5 space-y-8">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-bold">Sign Payload</h3>
+                            <button onclick="genKeys()" class="text-[10px] font-bold text-emerald-500 hover:text-emerald-300 transition">REGENERATE_KEYS</button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                                    <label class="text-[10px] uppercase text-slate-500 block mb-1">Private Key</label>
+                                    <input id="privKey" readonly class="bg-transparent w-full text-xs text-emerald-400 outline-none">
+                                </div>
+                                <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                                    <label class="text-[10px] uppercase text-slate-500 block mb-1">Public Key</label>
+                                    <input id="pubKey" readonly class="bg-transparent w-full text-xs text-emerald-400 outline-none">
+                                </div>
+                            </div>
+
+                            <textarea id="msgToSign" placeholder="Enter message for digital signing..." class="w-full bg-white/5 rounded-2xl p-6 text-sm outline-none focus:ring-2 ring-emerald-500 h-40 transition"></textarea>
+                            
+                            <button onclick="signMessage()" class="neo-button-green w-full py-5 rounded-2xl font-bold tracking-widest text-sm hover:scale-[1.01] transition">CREATE SIGNATURE</button>
+                        </div>
+                    </div>
+
+                    <div class="p-10 bg-emerald-500/[0.02] space-y-8 text-center">
+                        <h3 class="text-xl font-bold text-left">Verification Lab</h3>
+                        
+                        <div class="space-y-6 pt-4">
+                            <div class="text-left">
+                                <label class="text-[10px] uppercase text-slate-500 mb-2 block">Signature Hash (SHA-256)</label>
+                                <input id="signatureOutput" type="text" class="w-full bg-black/40 rounded-xl p-4 text-xs font-mono text-emerald-500/80 border border-white/5">
+                            </div>
+
+                            <div id="verifyStatus" class="py-12 rounded-3xl border border-white/5 bg-white/5 flex flex-col items-center justify-center transition-all duration-500">
+                                <div id="statusIndicator" class="text-slate-500 uppercase tracking-[0.3em] text-xs font-bold">Ready to Scan</div>
+                            </div>
+
+                            <button onclick="verifySignature()" class="w-full py-4 rounded-xl border border-emerald-500/50 text-emerald-500 font-bold text-sm hover:bg-emerald-500/10 transition">RUN VERIFICATION CHECK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <canvas id="canvas" class="hidden"></canvas>
+
+    <script>
+        // UI Helpers
+        function updateFileName(input) {
+            document.getElementById('fileName').innerText = input.files[0] ? input.files[0].name : "Click to upload carrier image";
+        }
+
+        // Stego Logic
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function encodeImage() {
+            const file = document.getElementById('stegoInput').files[0];
+            const message = document.getElementById('stegoMsg').value + "@@";
+            if (!file) return alert("Please select an image first!");
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    canvas.width = img.width; canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+                    let binaryMsg = "";
+                    for (let i = 0; i < message.length; i++) binaryMsg += message[i].charCodeAt(0).toString(2).padStart(8, '0');
+                    for (let i = 0; i < binaryMsg.length; i++) data[i * 4] = (data[i * 4] & 0xFE) | parseInt(binaryMsg[i]);
+                    ctx.putImageData(imgData, 0, 0);
+                    const link = document.createElement('a');
+                    link.download = 'stego_package.png'; link.href = canvas.toDataURL(); link.click();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function decodeImage() {
+            const file = document.getElementById('stegoInput').files[0];
+            if (!file) return alert("Upload the stego image!");
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    canvas.width = img.width; canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    let binaryMsg = "";
+                    for (let i = 0; i < data.length; i += 4) binaryMsg += (data[i] & 1);
+                    let message = "";
+                    for (let i = 0; i < binaryMsg.length; i += 8) {
+                        let charCode = parseInt(binaryMsg.substr(i, 8), 2);
+                        if (charCode === 0) break;
+                        message += String.fromCharCode(charCode);
+                    }
+                    alert("EXTRACTED MESSAGE: " + message.split("@@")[0]);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Text Stego
+        const zeroWidth = { '0': '\u200B', '1': '\u200C' };
+        function hideText() {
+            const cover = document.getElementById('coverText').value;
+            const secret = document.getElementById('secretText').value;
+            let encodedSecret = secret.split('').map(char => char.charCodeAt(0).toString(2).padStart(8, '0')).join('').split('').map(bit => zeroWidth[bit]).join('');
+            document.getElementById('textResult').innerText = cover + encodedSecret;
+            alert("Ghost text copied to buffer box!");
+        }
+
+        // DigiSign Logic
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function genKeys() {
+            const rand = () => Math.random().toString(16).substr(2, 8).toUpperCase();
+            document.getElementById('privKey').value = `PRV_${rand()}`;
+            document.getElementById('pubKey').value = `PUB_${rand()}`;
+        }
+
+        async function signMessage() {
+            const msg = document.getElementById('msgToSign').value;
+            const priv = document.getElementById('privKey').value;
+            if(!msg) return;
+            const sig = await sha256(msg + priv);
+            document.getElementById('signatureOutput').value = sig;
+        }
+
+        async function verifySignature() {
+            const msg = document.getElementById('msgToSign').value;
+            const priv = document.getElementById('privKey').value;
+            const sigInput = document.getElementById('signatureOutput').value;
+            const statusBox = document.getElementById('verifyStatus');
+            const statusText = document.getElementById('statusIndicator');
+            const expectedSig = await sha256(msg + priv);
+
+            if (sigInput === expectedSig && sigInput !== "") {
+                statusText.innerHTML = '<span class="status-glow text-emerald-500"></span> AUTHENTIC';
+                statusBox.style.background = "rgba(16, 185, 129, 0.1)";
+                statusBox.style.borderColor = "rgba(16, 185, 129, 0.4)";
+                statusText.classList.replace('text-slate-500', 'text-emerald-400');
+            } else {
+                statusText.innerHTML = '<span class="status-glow text-red-500"></span> TAMPERED';
+                statusBox.style.background = "rgba(239, 68, 68, 0.1)";
+                statusBox.style.borderColor = "rgba(239, 68, 68, 0.4)";
+                statusText.classList.replace('text-slate-500', 'text-red-400');
+            }
+        }
+
+        window.onload = genKeys;
+    </script>
+</body>
+</html>
